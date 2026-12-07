@@ -17,10 +17,10 @@ if __name__ == "__main__":
     # pipeline
     p = gp.Pipeline()
 
-    # Define the serial numbers for the BCI Core and gNautilus devices
+    # Define the serial number for the gNautilus devices
     gNautlius_serials = ["NP-2023.01.01"]
 
-    # Create BCI Core and gNautilus sources
+    # Create gNautilus source
     source_gNautilus = gp.GNautilus(serial=gNautlius_serials[0], enable_oscar=False, sampling_rate=250)
 
     # scope
@@ -29,7 +29,7 @@ if __name__ == "__main__":
     # connect nodes
     p.connect(source_gNautilus, scope_gNautilus)
 
-    # add widgets
+    # add widget
     app.add_widget(scope_gNautilus, grid_positions=[1])
 
     # start pipeline and main app
